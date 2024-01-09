@@ -163,3 +163,23 @@ fn longest_article(articles: &Vec<Article>) -> String {
     result
     
 }
+
+fn longest_title_article(articles: &Vec<Article>) -> String {
+    let mut longest_title_article = &articles[0];
+    for article in articles {
+        if article.title.len() > longest_title_article.title.len() {
+            longest_title_article = article;
+        }
+    }
+
+    let result = format!(
+        "Cel mai lung titlu:\nID: {}\nLungime: {}\nTitlu: {}\nCale: {}\n",
+        longest_title_article.id,
+        longest_title_article.title.len(),
+        longest_title_article.title,
+        longest_title_article.path
+    );
+    
+    result
+    
+}
