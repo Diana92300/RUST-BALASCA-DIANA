@@ -119,3 +119,27 @@ fn fq_words_written(articles: &[Article]) -> String {
 
     result
 }
+
+fn fq_words_lowercase(articles: &[Article]) -> String {
+    let mut fq_words: HashMap<String, u32> = HashMap::new();
+    let word_regex = Regex::new(r"\b[\w'-]+\b").unwrap();
+
+    for article in articles {
+        for word_match in word_regex.find_iter(&article.text) {
+            let word = word_match.as_str().to_lowercase();
+            *fq_words.entry(word).or_insert(0) += 1;
+        }
+    }
+
+    let mut fq_words: Vec<(&String, &u32)> = fq_words.iter().collect();
+    fq_words.sort_by(|a, b| b.1.cmp(a.1));
+
+    let mut result = String::new();
+    result.push_str("Frecventa cuvintelor scrise:\n");
+    for (word, count) in fq_words {
+        let line = format!("{}: {}\n", word, count);
+        result.push_str(&line);
+    }
+
+    result
+}
