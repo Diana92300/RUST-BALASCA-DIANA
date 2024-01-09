@@ -143,3 +143,23 @@ fn fq_words_lowercase(articles: &[Article]) -> String {
 
     result
 }
+
+fn longest_article(articles: &Vec<Article>) -> String {
+    let mut longest_article = &articles[0];
+    for article in articles {
+        if article.text.len() > longest_article.text.len() {
+            longest_article = article;
+        }
+    }
+
+    let result = format!(
+        "Cel mai lung articol:\nID: {}\nLungime: {}\nTitlu: {}\nCale: {}\n",
+        longest_article.id,
+        longest_article.text.len(),
+        longest_article.title,
+        longest_article.path
+    );
+    
+    result
+    
+}
