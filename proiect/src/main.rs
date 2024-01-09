@@ -95,3 +95,27 @@ fn main() {
 
     println!("Toate thread-urile s-au terminat si datele au fost scrise in ordine.");
 }
+
+fn fq_words_written(articles: &[Article]) -> String {
+    let mut fq_words: HashMap<String, u32> = HashMap::new();
+    let word_regex = Regex::new(r"\b[\w'-]+\b").unwrap();
+
+    for article in articles {
+        for word in word_regex.find_iter(&article.text) {
+            let word = word.as_str();
+            *fq_words.entry(word.to_string()).or_insert(0) += 1;
+        }
+    }
+
+    let mut fq_words: Vec<(&String, &u32)> = fq_words.iter().collect();
+    fq_words.sort_by(|a, b| b.1.cmp(a.1));
+
+    let mut result = String::new();
+    result.push_str("Frecventa cuvintelor scrise:\n");
+    for (word, count) in fq_words {
+        let line = format!("{}: {}\n", word, count);
+        result.push_str(&line);
+    }
+
+    result
+}
