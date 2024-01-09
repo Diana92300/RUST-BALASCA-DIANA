@@ -46,4 +46,43 @@ fn main() {
         println!("Fisier procesat: {}", file_name);
     }
 
+    let file = OpenOptions::new()
+        .create(true)
+        .write(true)
+        .append(true)
+        .open("output.txt")
+        .unwrap();
+    let file = Arc::new(Mutex::new(BufWriter::new(file)));
+
+    let articles = Arc::new(articles);
+
+    let results = Arc::new(Mutex::new(HashMap::new()));
+    let mut handles = Vec::new();
+
+    for i in 0..4 {
+        let articles_clone = Arc::clone(&articles);
+        let results_clone = Arc::clone(&results);
+
+        let handle = thread::spawn(move || {
+            let mut result = String::new();
+
+            if i == 0 {
+                result = fq_words_written(&articles_clone);
+            } else if i == 1 {
+                result = fq_words_lowercase(&articles_clone);
+            } else if i == 2 {
+                result = longest_article(&articles_clone);
+            } else if i == 3 {
+                result = longest_title_article(&articles_clone);
+            }
+
+            results_clone.lock().unwrap().insert(i, result);
+        });
+        handles.push(handle);
+    }
+
+    for handle in handles {
+        handle.join().unwrap();
+    }
+
 }
