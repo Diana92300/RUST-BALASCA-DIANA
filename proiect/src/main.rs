@@ -84,5 +84,14 @@ fn main() {
     for handle in handles {
         handle.join().unwrap();
     }
+    let results = results.lock().unwrap();
+    let mut sorted_results: Vec<_> = results.iter().collect();
+    sorted_results.sort_by_key(|&(k, _)| k);
 
+    let mut file = file.lock().unwrap();
+    for (_, data) in sorted_results {
+        writeln!(file, "{}", data).unwrap();
+    }
+
+    println!("Toate thread-urile s-au terminat si datele au fost scrise in ordine.");
 }
